@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark-mode base so system bars follow the dark Compose theme. -->
+    <style name="Theme.Avano" parent="android:Theme.Material.NoActionBar" />
+
+    <style name="Theme.Avano.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Avano</item>
+    </style>
+</resources>
