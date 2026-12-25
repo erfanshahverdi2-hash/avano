@@ -162,7 +162,7 @@ private fun ModuleCard(module: ModuleEntity, onClick: () -> Unit) {
                 Spacer(Modifier.height(8.dp))
                 LevelBadge(module.level)
             }
-            Icon(Icons.Default.ChevronLeft, null, contentDescription = null)
+            Icon(Icons.Default.ChevronRight, contentDescription = null)
         }
     }
 }

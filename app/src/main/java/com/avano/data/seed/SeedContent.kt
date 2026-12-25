@@ -50,8 +50,12 @@ object SeedContent {
                freq: Double? = null, note: String? = null, passage: String? = null) {
             exercises += ExerciseEntity(id, mid, lessonId, title, instr, type, lvl, order, freq, note, passage)
         }
-        fun roadmap(mid: String, startIdx: Int, topics: List<Pair<String, String, Level>>) {
-            topics.forEachIndexed { i, (title, goal, lvl) ->
+        // Callers build items as "title" to "goal" to Level.X, which is Pair<String, Pair<String, Level>>.
+        fun roadmap(mid: String, startIdx: Int, topics: List<Pair<String, Pair<String, Level>>>) {
+            topics.forEachIndexed { i, t ->
+                val title = t.first
+                val goal = t.second.first
+                val lvl = t.second.second
                 les(mid, "$mid-plan-$startIdx$i", title, "هدف این درس (نسخهٔ بعدی): $goal", lvl, ROADMAP_BASE + startIdx + i, min = 0, planned = true)
             }
         }

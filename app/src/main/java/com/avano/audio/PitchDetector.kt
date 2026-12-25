@@ -33,11 +33,14 @@ object PitchDetector {
 
         // 3) Absolute threshold
         var tauEstimate = -1
-        for (tau in 2 until half) {
+        var tau = 2
+        while (tau < half) {
             if (yin[tau] < threshold) {
-                while (tau + 1 < half && yin[tau + 1] < yin[tau]) tauEstimate = ++tau
+                while (tau + 1 < half && yin[tau + 1] < yin[tau]) tau++
+                tauEstimate = tau
                 break
             }
+            tau++
         }
         if (tauEstimate == -1) {
             // fallback: global minimum
@@ -49,7 +52,8 @@ object PitchDetector {
 
         // 4) Parabolic interpolation for sub-sample accuracy
         val betterTau = parabolic(yin, tauEstimate)
-        return sampleRate / betterTau
+        if (betterTau <= 0f) return null
+        return sampleRate / betterTau.toDouble()
     }
 
     private fun parabolic(arr: FloatArray, x: Int): Float {

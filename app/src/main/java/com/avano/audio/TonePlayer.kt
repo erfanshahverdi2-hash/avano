@@ -45,7 +45,7 @@ class TonePlayer(private val sampleRate: Int = 44100) {
     }
 
     private fun envelope(i: Int, n: Int): Double {
-        val edge = (n * 0.05).coerceAtLeast(1)
+        val edge = (n * 0.05).coerceAtLeast(1.0)
         return when {
             i < edge -> i / edge
             i > n - edge -> (n - i) / edge

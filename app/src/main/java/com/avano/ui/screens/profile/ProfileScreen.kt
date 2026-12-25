@@ -89,7 +89,7 @@ fun ProfileScreen(container: AppContainer, onBack: () -> Unit) {
 }
 
 @Composable
-private fun NumberField(label: String, value: Int, onChange: (Int) -> Unit) {
+private fun RowScope.NumberField(label: String, value: Int, onChange: (Int) -> Unit) {
     OutlinedTextField(
         value = value.toString(),
         onValueChange = { it.filter(Char::isDigit).toIntOrNull()?.let(onChange) ?: onChange(0) },
