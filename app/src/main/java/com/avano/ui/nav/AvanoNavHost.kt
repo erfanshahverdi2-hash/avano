@@ -18,6 +18,8 @@ import com.avano.ui.screens.lesson.LessonScreen
 import com.avano.ui.screens.module.ModuleScreen
 import com.avano.ui.screens.profile.ProfileScreen
 import com.avano.ui.screens.quiz.QuizScreen
+import com.avano.ui.screens.science.ScienceArticleScreen
+import com.avano.ui.screens.science.ScienceLibraryScreen
 import com.avano.ui.screens.settings.SettingsScreen
 
 @Composable
@@ -32,7 +34,8 @@ fun AvanoNavHost(navController: NavHostController = rememberNavController()) {
                 onOpenDiet = { navController.navigate(Routes.DIET) },
                 onOpenProfile = { navController.navigate(Routes.PROFILE) },
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
-                onOpenAdmin = { navController.navigate(Routes.ADMIN) }
+                onOpenAdmin = { navController.navigate(Routes.ADMIN) },
+                onOpenScience = { navController.navigate(Routes.SCIENCE) }
             )
         }
         composable(
@@ -113,6 +116,22 @@ fun AvanoNavHost(navController: NavHostController = rememberNavController()) {
         composable(Routes.ADMIN) {
             AdminScreen(
                 container = container,
+                onBack = { navController.popBackStack() }
+            )
+        }
+        composable(Routes.SCIENCE) {
+            ScienceLibraryScreen(
+                onBack = { navController.popBackStack() },
+                onOpenArticle = { navController.navigate(Routes.scienceArticle(it)) }
+            )
+        }
+        composable(
+            Routes.SCIENCE_ARTICLE,
+            arguments = listOf(navArgument("articleId") { type = NavType.StringType })
+        ) { back ->
+            val articleId = back.arguments?.getString("articleId").orEmpty()
+            ScienceArticleScreen(
+                articleId = articleId,
                 onBack = { navController.popBackStack() }
             )
         }

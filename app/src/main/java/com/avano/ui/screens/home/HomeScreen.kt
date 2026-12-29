@@ -30,7 +30,8 @@ fun HomeScreen(
     onOpenDiet: () -> Unit,
     onOpenProfile: () -> Unit,
     onOpenSettings: () -> Unit,
-    onOpenAdmin: () -> Unit
+    onOpenAdmin: () -> Unit,
+    onOpenScience: () -> Unit
 ) {
     val modules by container.contentRepository.observeModules()
         .collectAsStateWithLifecycle(initialValue = emptyList())
@@ -46,6 +47,7 @@ fun HomeScreen(
             TopAppBar(
                 title = { Text("آوانو", fontWeight = FontWeight.ExtraBold) },
                 actions = {
+                    IconButton(onClick = onOpenScience) { Icon(Icons.Default.MenuBook, "کتابخانه علمی") }
                     IconButton(onClick = onOpenAdmin) { Icon(Icons.Default.AutoAwesome, "مدیریت محتوا با AI") }
                     IconButton(onClick = onOpenProfile) { Icon(Icons.Default.Person, "پروفایل") }
                     IconButton(onClick = onOpenSettings) { Icon(Icons.Default.Settings, "تنظیمات") }
@@ -97,6 +99,18 @@ fun HomeScreen(
                     QuickAction("رژیم غذایی", Icons.Default.Restaurant, onOpenDiet, Modifier.weight(1f))
                     QuickAction("پروفایل", Icons.Default.Person, onOpenProfile, Modifier.weight(1f))
                     QuickAction("تنظیمات", Icons.Default.Tune, onOpenSettings, Modifier.weight(1f))
+                }
+            }
+
+            item {
+                FilledTonalButton(
+                    onClick = onOpenScience,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(vertical = 16.dp)
+                ) {
+                    Icon(Icons.Default.MenuBook, contentDescription = null)
+                    Spacer(Modifier.width(10.dp))
+                    Text("کتابخانه علمی — حنجره‌شناسی و فیزیولوژی آوا (آفلاین)")
                 }
             }
 
