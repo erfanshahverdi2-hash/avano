@@ -12,15 +12,21 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.avano.data.local.entity.ModuleEntity
 import com.avano.di.AppContainer
+import com.avano.ui.common.AnimatedBrandBackground
+import com.avano.ui.common.GradientButton
 import com.avano.ui.common.LevelBadge
 import com.avano.ui.common.toAccentColor
-import kotlinx.coroutines.launch
+import com.avano.ui.theme.accentGradient
+import com.avano.ui.theme.adminGradient
+import com.avano.ui.theme.progressGradient
+import com.avano.ui.theme.scienceGradient
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -36,7 +42,6 @@ fun HomeScreen(
     val modules by container.contentRepository.observeModules()
         .collectAsStateWithLifecycle(initialValue = emptyList())
     var progress by remember { mutableStateOf(Triple(0, 0, 0)) }
-    val scope = rememberCoroutineScope()
 
     LaunchedEffect(modules.size) {
         progress = container.contentRepository.overallProgress()
@@ -45,13 +50,19 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("آوانو", fontWeight = FontWeight.ExtraBold) },
+                title = {
+                    Text("آوانو", fontWeight = FontWeight.ExtraBold)
+                },
                 actions = {
                     IconButton(onClick = onOpenScience) { Icon(Icons.Default.MenuBook, "کتابخانه علمی") }
                     IconButton(onClick = onOpenAdmin) { Icon(Icons.Default.AutoAwesome, "مدیریت محتوا با AI") }
                     IconButton(onClick = onOpenProfile) { Icon(Icons.Default.Person, "پروفایل") }
                     IconButton(onClick = onOpenSettings) { Icon(Icons.Default.Settings, "تنظیمات") }
-                }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.primary
+                )
             )
         }
     ) { padding ->
@@ -63,32 +74,48 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item {
-                Column(Modifier.fillMaxWidth()) {
-                    Text("آموزش فن بیان، گویندگی و دوبلاژ", style = MaterialTheme.typography.headlineMedium)
-                    Spacer(Modifier.height(4.dp))
-                    Text("از مبتدی تا فوق‌حرفه‌ای — سلفژ، صداسازی، نت‌شناسی و صداشناسی",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant)
+                AnimatedBrandBackground(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(22.dp)) {
+                        Text("آوانو", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                        Spacer(Modifier.height(4.dp))
+                        Text("آموزش فن بیان، گویندگی و دوبلاژ", style = MaterialTheme.typography.titleMedium, color = Color.White)
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            "از مبتدی تا فوق‌حرفه‌ای — سلفژ، صداسازی، نت‌شناسی، صداشناسی + کتابخانه علمی حنجره",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.92f)
+                        )
+                    }
                 }
             }
 
             item {
                 val (completed, total, moduleCount) = progress
                 val frac = if (total > 0) completed.toFloat() / total else 0f
-                Card(
-                    Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(20.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(progressGradient())
                 ) {
-                    Column(Modifier.padding(16.dp)) {
-                        Text("پیشرفت کلی شما", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.height(6.dp))
+                    Column(Modifier.padding(18.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Insights, null, tint = Color.White)
+                            Spacer(Modifier.width(8.dp))
+                            Text("پیشرفت کلی شما", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
+                        }
+                        Spacer(Modifier.height(8.dp))
                         Text("$completed از $total درس تکمیل شد • $moduleCount بخش فعال",
-                            style = MaterialTheme.typography.bodyMedium)
-                        Spacer(Modifier.height(10.dp))
+                            style = MaterialTheme.typography.bodyMedium, color = Color.White)
+                        Spacer(Modifier.height(12.dp))
                         LinearProgressIndicator(
                             progress = { frac },
-                            modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp))
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(10.dp)
+                                .clip(RoundedCornerShape(5.dp)),
+                            color = Color.White,
+                            trackColor = Color.White.copy(alpha = 0.28f)
                         )
                     }
                 }
@@ -103,28 +130,29 @@ fun HomeScreen(
             }
 
             item {
-                FilledTonalButton(
-                    onClick = onOpenScience,
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(vertical = 16.dp)
-                ) {
-                    Icon(Icons.Default.MenuBook, contentDescription = null)
-                    Spacer(Modifier.width(10.dp))
-                    Text("کتابخانه علمی — حنجره‌شناسی و فیزیولوژی آوا (آفلاین)")
+                GradientButton(onClick = onOpenScience, modifier = Modifier.fillMaxWidth(), brush = scienceGradient()) {
+                    Icon(Icons.Default.MenuBook, null, tint = Color.White)
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text("کتابخانه علمی", color = Color.White, fontWeight = FontWeight.Bold)
+                        Text("حنجره‌شناسی و فیزیولوژی آوا (آفلاین)", color = Color.White.copy(alpha = 0.92f), style = MaterialTheme.typography.bodySmall)
+                    }
                 }
             }
 
-            item { Text("بخش‌های آموزشی", style = MaterialTheme.typography.titleLarge) }
+            item {
+                Text("بخش‌های آموزشی", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            }
 
             items(modules, key = { it.moduleId }) { module ->
                 ModuleCard(module, onClick = { onOpenModule(module.moduleId) })
             }
 
             item {
-                OutlinedButton(onClick = onOpenAdmin, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Default.AutoAwesome, null)
-                    Spacer(Modifier.width(8.dp))
-                    Text("پنل ادمین — تولید درس/آزمون/تمرین با AI")
+                GradientButton(onClick = onOpenAdmin, modifier = Modifier.fillMaxWidth(), brush = adminGradient()) {
+                    Icon(Icons.Default.AutoAwesome, null, tint = Color.White)
+                    Spacer(Modifier.width(12.dp))
+                    Text("پنل ادمین — تولید درس/آزمون/تمرین با AI", color = Color.White, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -157,16 +185,17 @@ private fun ModuleCard(module: ModuleEntity, onClick: () -> Unit) {
     Card(
         onClick = onClick,
         shape = RoundedCornerShape(20.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier
                     .size(52.dp)
-                    .clip(RoundedCornerShape(14.dp))
-                    .background(accent.copy(alpha = 0.18f)),
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(accentGradient(module.accentHex)),
                 contentAlignment = Alignment.Center
-            ) { Icon(iconFor(module.iconKey), null, tint = accent) }
+            ) { Icon(iconFor(module.iconKey), null, tint = Color.White) }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(module.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
@@ -176,7 +205,7 @@ private fun ModuleCard(module: ModuleEntity, onClick: () -> Unit) {
                 Spacer(Modifier.height(8.dp))
                 LevelBadge(module.level)
             }
-            Icon(Icons.Default.ChevronRight, contentDescription = null)
+            Icon(Icons.Default.ChevronRight, contentDescription = null, tint = accent)
         }
     }
 }

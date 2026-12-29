@@ -8,10 +8,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.avano.science.ScienceArticle
 import com.avano.science.ScienceLibrary
+import com.avano.ui.common.AnimatedBrandBackground
 import com.avano.ui.common.AppTopBar
 
 @Composable
@@ -28,14 +30,16 @@ fun ScienceLibraryScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
-                Column(Modifier.fillMaxWidth()) {
-                    Text("حنجره‌شناسی و فیزیولوژی آوا", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "مرجع علمی آفلاین دربارهٔ آناتومی حنجره، ساختار تارهای صوتی، مکانیزم تولید صدا، کنترل زیر و بمی، تشدید و بهداشت صدا.",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                AnimatedBrandBackground(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(20.dp)) {
+                        Text("حنجره‌شناسی و فیزیولوژی آوا", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = Color.White)
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "مرجع علمی آفلاین دربارهٔ آناتومی حنجره، ساختار تارهای صوتی، مکانیزم تولید صدا، کنترل زیر و بمی، تشدید و بهداشت صدا.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = Color.White.copy(alpha = 0.92f)
+                        )
+                    }
                 }
             }
             items(ScienceLibrary.articles, key = { it.id }) { article ->
