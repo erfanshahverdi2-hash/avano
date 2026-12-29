@@ -33,15 +33,12 @@ fun VocalFoldVisualizer(modifier: Modifier = Modifier) {
     var phase by remember { mutableStateOf(0f) } // 0..1 across one open/close cycle
 
     LaunchedEffect(f0) {
-        var last = 0L
+        val cyclesPerSecond = (f0 / 40f).coerceIn(1f, 6f) // visually slowed for clarity
+        val stepMs = 16L
+        val inc = cyclesPerSecond * (stepMs / 1000f)
         while (true) {
-            val t = withFrameNanos { }
-            if (last != 0L) {
-                val dt = (t - last) / 1_000_000_000f
-                val cyclesPerSecond = (f0 / 40f).coerceIn(1f, 6f) // visually slowed for clarity
-                phase = (phase + dt * cyclesPerSecond) % 1f
-            }
-            last = t
+            phase = (phase + inc) % 1f
+            kotlinx.coroutines.delay(stepMs)
         }
     }
 
